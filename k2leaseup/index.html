@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/broadsheet-df2d38ee-978c-4c0d-8a4c-8afe07350676/styles.css">
+  <script src="_ds/broadsheet-df2d38ee-978c-4c0d-8a4c-8afe07350676/_ds_bundle.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --k2-red: #cd1316;
+      --k2-red-d: #9e0f12;
+      --k2-pin: #d62b2b;
+      --k2-ink: #16181a;
+      --k2-line: #dcdedf;
+      --k2-panel: #f4f5f6;
+      --k2-gray: #b9bcc0;
+
+      --color-bg: #ffffff;
+      --color-surface: #f4f5f6;
+      --color-text: #16181a;
+      --color-accent: #cd1316;
+      --color-accent-2: #16181a;
+      --color-divider: #dcdedf;
+      --color-accent-100: #fbeced;
+      --color-accent-200: #f4ccce;
+      --color-accent-600: #b81114;
+      --color-accent-700: #9e0f12;
+      --color-accent-800: #7d0c0e;
+      --color-neutral-100: #f7f8f8;
+      --color-neutral-200: #eeeff0;
+      --color-neutral-300: #dcdedf;
+      --color-neutral-500: #9a9d9f;
+      --color-neutral-600: #76797b;
+      --color-neutral-700: #5e6163;
+      --color-neutral-800: #434648;
+      --color-neutral-900: #2c2e30;
+
+      --font-heading: "Open Sans", system-ui, sans-serif;
+      --font-body: "Open Sans", system-ui, sans-serif;
+      --radius-sm: 0px; --radius-md: 0px; --radius-lg: 2px;
+    }
+    body { margin: 0; background: #e9eaeb; font-family: var(--font-body); }
+    a { color: var(--k2-red); text-decoration: none; }
+    a:hover { color: var(--k2-red-d); text-decoration: underline; }
+    .btn { font-family: var(--font-body); font-weight: 700; letter-spacing: .08em; }
+    .table th { background: var(--k2-ink); color: #fff; font-weight: 700; font-size: 12px;
+      letter-spacing: .06em; text-transform: uppercase; border-bottom: 0;
+      border-right: 1px solid rgba(255,255,255,.2); }
+    .table td { border-bottom: 1px solid var(--k2-line); font-size: 13.5px; }
+    .k2-disp { font-family: var(--font-heading); font-weight: 700; letter-spacing: -.01em; }
+    .k2-lbl { font-weight: 700; font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--color-neutral-700); }
+    .k2-nav a { color: var(--k2-ink); font-size: 14px; font-weight: 700;
+      letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; padding-bottom: 20px; }
+    .k2-nav a:hover { color: var(--k2-red); text-decoration: none; }
+    .k2-row { border-bottom: 1px solid var(--k2-line); }
+    .k2-dl { display: inline-flex; align-items: center; gap: 9px; font-size: 15px; font-weight: 400; }
+    .lead { font-variant-numeric: tabular-nums; }
+    figcaption { color: var(--color-neutral-700); font-size: 12px; }
+    .k2-map { height: 560px; }
+    .k2-live:hover, .k2-live:focus-visible { background: var(--k2-red) !important; color: #fff !important; text-decoration: none !important; }
+    .k2-fs-cta:hover, .k2-fs-cta:focus-visible { background: var(--k2-red-d) !important; color: #fff !important; text-decoration: none !important; }
+    .k2-data-cta:hover, .k2-data-cta:focus-visible { background: var(--k2-red) !important; color: #fff !important; text-decoration: none !important; }
+    .k2-shot { aspect-ratio: 16 / 10; border: 2px dashed var(--color-neutral-500); background: var(--k2-panel);
+      display: grid; place-items: center; text-align: center; padding: 16px; color: var(--color-neutral-700); font-size: 13px; }
+    @media (max-width: 1180px) {
+      .k2-navlinks { gap: 26px !important; }
+      .k2-pad { padding-left: 32px !important; padding-right: 32px !important; }
+      .k2-twinpad { padding: 28px 32px 44px !important; }
+    }
+    @media (max-width: 980px) {
+      .k2-grid-side, .k2-grid-spine, .k2-grid-2, .k2-grid-3, .k2-form-grid, .k2-fs { grid-template-columns: minmax(0, 1fr) !important; }
+      .k2-map { height: 440px; }
+      .k2-stats { gap: 22px !important; }
+      .k2-hd { min-width: 0 !important; }
+      .k2-searchrow { grid-template-columns: minmax(0, 1fr) !important; }
+    }
+    @media (max-width: 760px) {
+      .k2-nav { flex-wrap: wrap; justify-content: center; gap: 12px !important; padding: 12px 16px !important; }
+      .k2-navlinks { flex-wrap: wrap; justify-content: center; gap: 14px !important; }
+      .k2-nav a { padding-bottom: 0; }
+      .k2-shell { padding: 10px 8px 28px !important; }
+      .k2-pad { padding-left: 16px !important; padding-right: 16px !important; }
+      .k2-twinpad { padding: 20px 16px 34px !important; }
+      .k2-map { height: 360px; }
+      .k2-pop { position: static !important; width: auto !important; margin: 12px 16px 0;
+        box-shadow: none !important; border: 1px solid var(--k2-line); }
+      .k2-pop-tip { display: none; }
+      .k2-foot-grid { grid-template-columns: minmax(0, 1fr) !important; }
+      .k2-gate { padding: 22px 18px !important; }
+      .k2-fs { padding: 28px 16px !important; }
+    }
+  </style>
+</helmet>
+
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#ffffff"/><circle cx="50" cy="50" r="34" fill="none" stroke="#16181a" stroke-width="2"/><path d="M34 30h7v10l9-10h8L46 43l13 17h-8l-9-12v12h-8z" fill="#16181a"/><path d="M56 56a8 8 0 1 1 13 6l-9 8h10v5H55v-4l11-10a4 4 0 1 0-6-5z" fill="#cd1316"/><circle cx="52" cy="50" r="3.2" fill="#cd1316"/></svg></template>
+
+<div class="k2-shell" style="width:100%;max-width:1440px;margin:0 auto;padding:var(--space-4) var(--space-4) var(--space-8)">
+
+  <div style="display:flex;align-items:baseline;gap:var(--space-4);flex-wrap:wrap;padding-bottom:var(--space-2)">
+    <div class="k2-lbl">Mockup · K2 Towers site locator with embedded digital twin</div>
+    <div style="display:flex;gap:6px;margin-left:auto;flex-wrap:wrap">
+      <sc-for list="{{ stepChips }}" as="chip" hint-placeholder-count="5">
+        <button type="button" onClick="{{ chip.go }}" style="{{ chip.css }}">{{ chip.label }}</button>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.14);position:relative;overflow:hidden">
+
+    <div class="k2-nav" style="display:flex;align-items:flex-end;gap:40px;background:#fff;padding:22px 44px 0;border-bottom:1px solid var(--k2-line)">
+      <a href="#0" style="flex:none;padding-bottom:18px"><img src="assets/k2-logo.png" alt="K2 Towers" style="height:52px;width:auto;display:block"></a>
+      <div class="k2-navlinks" style="display:flex;align-items:flex-end;gap:38px;margin-left:auto">
+        <a href="#0">Home</a>
+        <a href="#0" style="border-bottom:4px solid var(--k2-red)">Site Locator</a>
+        <a href="#0">FAQs</a>
+        <a href="#0">Contact Us</a>
+      </div>
+    </div>
+
+    <sc-if value="{{ isListing }}" hint-placeholder-val="{{ true }}">
+      <div>
+        <div style="position:relative">
+          <div class="k2-map" style="width:100%;overflow:hidden;background:#eceff1">
+            <x-import component-from-global-scope="k2-map" from="./k2-map.js" height="100%" hint-size="100%,100%"></x-import>
+          </div>
+
+          <sc-if value="{{ showPop }}" hint-placeholder-val="{{ false }}">
+            <div class="k2-pop" ref="{{ popRef }}" style="position:absolute;{{ popStyle }};width:344px;z-index:1300;background:#fff;border-radius:2px;box-shadow:0 4px 18px rgba(0,0,0,.3);padding:22px 26px 24px">
+              <button type="button" onClick="{{ closePop }}" aria-label="Close" style="position:absolute;top:8px;right:10px;width:28px;height:28px;border:0;background:transparent;color:var(--color-neutral-600);font-size:20px;line-height:1;cursor:pointer">×</button>
+              <div style="font-size:14px;line-height:2.05;color:var(--k2-ink)">
+                <div><strong>Tower Name:</strong> <span style="color:var(--k2-red)">{{ siteName }}</span></div>
+                <div><strong>City:</strong> <span style="color:var(--k2-red)">{{ siteCity }}</span></div>
+                <div><strong>State:</strong> <span style="color:var(--k2-red)">{{ siteState }}</span></div>
+                <div><strong>County:</strong> <span style="color:var(--k2-red)">{{ siteCounty }}</span></div>
+                <div><strong>AGL:</strong> <span style="color:var(--k2-red)" class="lead">{{ siteAgl }}</span></div>
+                <div><strong>Elevation:</strong> <span style="color:var(--k2-red)" class="lead">{{ siteElev }}</span></div>
+                <div><strong>AMSL:</strong> <span style="color:var(--k2-red)" class="lead">{{ siteAmsl }}</span></div>
+                <div><strong>FAA:</strong> <span style="color:var(--k2-red)" class="lead">{{ siteFaa }}</span></div>
+                <div><strong>FCC:</strong> <span style="color:var(--k2-red)" class="lead">{{ siteFcc }}</span></div>
+                <div><strong>Lat:</strong> <span style="color:var(--k2-red)" class="lead">{{ siteLat }}</span></div>
+                <div><strong>Lon:</strong> <span style="color:var(--k2-red)" class="lead">{{ siteLon }}</span></div>
+              </div>
+              <sc-if value="{{ siteHasTwin }}" hint-placeholder-val="{{ true }}">
+                <div>
+                  <button type="button" class="btn btn-block" onClick="{{ openGate }}" style="margin-top:18px;padding:12px;font-size:13px;background:var(--k2-red);color:#fff;border-radius:0;text-transform:uppercase">View Digital Twin</button>
+                  <div style="font-size:11.5px;color:var(--color-neutral-700);margin-top:7px">Free access · name and email to unlock</div>
+                </div>
+              </sc-if>
+              <sc-if value="{{ siteHasData }}" hint-placeholder-val="{{ false }}">
+                <div>
+                  <div style="display:flex;align-items:center;gap:8px;margin-top:16px;font-size:12.5px;font-weight:700;color:var(--k2-ink)">
+                    <span aria-hidden="true" style="display:inline-block;width:16px;height:16px;border-radius:50%;background:var(--k2-ink);color:#fff;font-size:12px;line-height:16px;text-align:center">+</span>
+                    FieldSync data on file for this site
+                  </div>
+                  <a class="btn btn-block k2-data-cta" href="https://app.fieldsync.io/sites/collections/f7012669-a539-41fc-a6ec-b6adc0052325" target="_blank" rel="noopener" style="display:block;text-align:center;margin-top:10px;padding:12px;font-size:13px;background:var(--k2-ink);color:#fff;border-radius:0;text-transform:uppercase;text-decoration:none">Request Access To Site Data</a>
+                  <div style="font-size:11.5px;color:var(--color-neutral-700);margin-top:7px">Twin, inspection and vacancy data · opens FieldSync</div>
+                </div>
+              </sc-if>
+              <sc-if value="{{ siteNoTwin }}" hint-placeholder-val="{{ false }}">
+                <div>
+                  <button type="button" class="btn btn-block" onClick="{{ notify }}" style="margin-top:18px;padding:12px;font-size:13px;border:2px solid var(--k2-ink);color:var(--k2-ink);border-radius:0;text-transform:uppercase">Notify Me When The Twin Is Ready</button>
+                  <div style="font-size:11.5px;color:var(--color-neutral-700);margin-top:7px">{{ siteTwinNote }}</div>
+                </div>
+              </sc-if>
+              <div class="k2-pop-tip" style="position:absolute;left:50%;bottom:-9px;width:18px;height:18px;margin-left:-9px;background:#fff;transform:rotate(45deg);box-shadow:3px 3px 6px rgba(0,0,0,.12)"></div>
+            </div>
+          </sc-if>
+        </div>
+
+        <div class="k2-pad k2-searchrow" style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px 34px;align-items:start;padding:26px 44px 30px">
+          <div style="display:flex;gap:14px;flex-wrap:wrap">
+            <input class="input" aria-label="Search K2 sites" value="{{ q }}" onChange="{{ setQ }}" onKeyDown="{{ searchKey }}" placeholder="Search Site #, Site Name, City, or State" style="flex:1;min-width:240px;background:#fff;border:1px solid var(--k2-line);border-radius:2px;min-height:48px;font-size:16px">
+            <button type="button" class="btn" onClick="{{ search }}" style="background:var(--k2-red);color:#fff;font-size:13px;padding:14px 30px;border-radius:0;text-transform:uppercase">Search</button>
+            <div aria-live="polite" style="flex-basis:100%;font-size:13px;color:var(--color-neutral-700);min-height:18px">{{ searchNote }}</div>
+          </div>
+          <div style="display:grid;gap:8px">
+            <a href="#0" class="k2-dl">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="var(--k2-red)" aria-hidden="true"><path d="M11 2h2v11l4-4 1.4 1.4L12 17l-6.4-6.6L7 9l4 4V2Z"></path><path d="M4 19h16v3H4z"></path></svg>
+              Download the Excel File
+            </a>
+            <a href="#0" class="k2-dl">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="var(--k2-red)" aria-hidden="true"><path d="M11 2h2v11l4-4 1.4 1.4L12 17l-6.4-6.6L7 9l4 4V2Z"></path><path d="M4 19h16v3H4z"></path></svg>
+              Download the Collocation Application
+            </a>
+            <span style="display:inline-flex;align-items:center;gap:9px;font-size:13.5px;color:var(--color-neutral-700);margin-top:2px">
+              <span style="display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;background:var(--k2-ink);border:2px solid #fff;box-shadow:0 0 0 1px var(--k2-ink);border-radius:50% 50% 50% 0;transform:rotate(-45deg)"></span>
+              Digital twin available
+            </span>
+            <span style="display:inline-flex;align-items:center;gap:9px;font-size:13.5px;color:var(--color-neutral-700)">
+              <span aria-hidden="true" style="display:inline-block;width:16px;height:16px;border-radius:50%;background:var(--k2-ink);border:2px solid #fff;box-shadow:0 0 0 1px var(--k2-ink);color:#fff;font-weight:800;font-size:11px;line-height:12px;text-align:center">+</span>
+              FieldSync data on file · request access
+            </span>
+          </div>
+        </div>
+
+        <section class="k2-fs" aria-labelledby="k2-fs-h" style="background:var(--k2-panel);color:var(--k2-ink);display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:30px 56px;align-items:center;padding:44px 44px 46px;margin-bottom:52px;border-top:5px solid var(--k2-red)">
+          <div>
+            <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:20px">
+              <img src="assets/k2-logo.png" alt="K2 Towers" style="height:64px;width:auto;display:block">
+            </div>
+            <h2 id="k2-fs-h" class="k2-disp" style="font-size:clamp(28px,3.2vw,40px);line-height:1.1;margin:0;color:var(--k2-ink)">K2 Tower Fit</h2>
+            <p style="font-size:15.5px;line-height:1.6;color:var(--color-neutral-800);margin:12px 0 0;max-width:58ch">Request access to browse open RAD centers, clear tower space and ground space across the portfolio before you file an application.</p>
+          </div>
+          <div>
+            <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:24px">
+              <div style="border-left:4px solid var(--k2-red);padding-left:12px"><div class="lead" style="font-weight:700;font-size:28px;line-height:1.1">1,259</div><div style="font-size:12.5px;color:var(--color-neutral-700);margin-top:3px">K2 sites</div></div>
+              <div style="border-left:4px solid var(--k2-ink);padding-left:12px"><div class="lead" style="font-weight:700;font-size:28px;line-height:1.1">422</div><div style="font-size:12.5px;color:var(--color-neutral-700);margin-top:3px">with twin and site data</div></div>
+              <div style="border-left:4px solid var(--k2-gray);padding-left:12px"><div class="lead" style="font-weight:700;font-size:28px;line-height:1.1">50</div><div style="font-size:12.5px;color:var(--color-neutral-700);margin-top:3px">states</div></div>
+            </div>
+            <a class="btn btn-block k2-fs-cta" href="https://app.fieldsync.io/sites/collections/f7012669-a539-41fc-a6ec-b6adc0052325" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:10px;background:var(--k2-red);color:#fff;padding:15px 20px;border-radius:0;text-transform:uppercase;font-size:13.5px;text-decoration:none">
+              Request Access
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M14 4h6v6"></path><path d="M20 4 10 14"></path><path d="M18 14v6H4V6h6"></path></svg>
+              <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">(opens in a new tab)</span>
+            </a>
+            <div style="display:flex;align-items:center;gap:8px;margin-top:14px;font-size:11.5px;color:var(--color-neutral-700)">
+              <span>Powered by</span>
+              <img src="assets/fieldsync-logo-gray.svg" alt="FieldSync" style="height:15px;width:auto;display:block">
+            </div>
+          </div>
+        </section>
+
+        <div class="k2-pad" style="padding:0 44px 52px">
+          <div class="k2-lbl" style="margin-bottom:8px">Contact Us</div>
+          <div class="k2-disp" style="font-size:28px;color:var(--k2-ink);margin-bottom:6px">Learn More About K2 Towers</div>
+          <div style="font-size:13px;color:var(--color-neutral-700);margin-bottom:24px">"*" indicates required fields</div>
+          <div class="k2-form-grid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 32px;max-width:900px">
+            <div class="field"><label for="k2-fn">First Name*</label><input id="k2-fn" class="input" style="background:#fff;border:1px solid var(--k2-line);min-height:44px;border-radius:2px"></div>
+            <div class="field"><label for="k2-ln">Last Name*</label><input id="k2-ln" class="input" style="background:#fff;border:1px solid var(--k2-line);min-height:44px;border-radius:2px"></div>
+            <div class="field"><label for="k2-co">Company*</label><input id="k2-co" class="input" style="background:#fff;border:1px solid var(--k2-line);min-height:44px;border-radius:2px"></div>
+            <div class="field"><label for="k2-em">Email*</label><input id="k2-em" class="input" style="background:#fff;border:1px solid var(--k2-line);min-height:44px;border-radius:2px"></div>
+            <div class="field"><label for="k2-ph">Phone</label><input id="k2-ph" class="input" style="background:#fff;border:1px solid var(--k2-line);min-height:44px;border-radius:2px"></div>
+            <div class="field"><label for="k2-msg">Message</label><input id="k2-msg" class="input" style="background:#fff;border:1px solid var(--k2-line);min-height:44px;border-radius:2px"></div>
+          </div>
+          <button type="button" class="btn" style="margin-top:22px;background:var(--k2-red);color:#fff;padding:14px 38px;border-radius:0;text-transform:uppercase">Submit</button>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isTwin }}" hint-placeholder-val="{{ false }}">
+      <div>
+        <div class="k2-pad" style="background:var(--k2-panel);padding:14px 44px;display:flex;align-items:center;gap:9px;font-size:13px;color:var(--color-neutral-700);flex-wrap:wrap">
+          <a href="#0" onClick="{{ reset }}">Site Locator</a><span>/</span>
+          <span>{{ siteId }} · {{ siteName }}</span><span>/</span>
+          <span style="color:var(--k2-ink);font-weight:700">Digital Twin</span>
+          <span style="margin-left:auto;display:flex;gap:6px">
+            <sc-for list="{{ layoutChips }}" as="chip" hint-placeholder-count="3">
+              <button type="button" onClick="{{ chip.go }}" style="{{ chip.css }}">{{ chip.label }}</button>
+            </sc-for>
+          </span>
+        </div>
+
+        <div class="k2-twinpad" style="padding:34px 44px 56px">
+          <div style="display:flex;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:34px">
+            <div class="k2-hd" style="flex:1;min-width:340px">
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:9px;flex-wrap:wrap">
+                <span style="background:var(--k2-red);color:#fff;font-weight:700;font-size:11px;letter-spacing:.09em;text-transform:uppercase;padding:4px 9px">Twin available</span>
+                <span class="k2-lbl" style="color:var(--k2-ink)">Site {{ siteId }}</span>
+                <span style="font-size:12px;color:var(--color-neutral-700)">Captured 27 Aug 2026 · UAV photogrammetry, 1.1 cm/px</span>
+              </div>
+              <h2 class="k2-disp" style="font-size:clamp(28px,3.4vw,40px);line-height:1.12;margin:0;color:var(--k2-ink)">{{ siteName }}</h2>
+              <div style="font-size:14px;color:var(--color-neutral-700);margin-top:8px">{{ siteCounty }} County, {{ siteState }} · <span class="lead">{{ siteLat }} / {{ siteLon }}</span> · <span class="lead">{{ siteAgl }} ft AGL</span></div>
+            </div>
+            <div class="k2-stats" style="display:flex;gap:32px;flex-wrap:wrap">
+              <div style="border-left:4px solid var(--k2-red);padding-left:12px"><div class="k2-lbl">Tower vacancy</div><div class="lead" style="font-weight:700;font-size:30px;color:var(--k2-ink)">113.5 ft</div></div>
+              <div style="border-left:4px solid var(--k2-ink);padding-left:12px"><div class="k2-lbl">Ground vacancy</div><div class="lead" style="font-weight:700;font-size:30px;color:var(--k2-ink)">165.9 sq ft</div></div>
+              <div style="border-left:4px solid var(--k2-gray);padding-left:12px"><div class="k2-lbl">Vacancy footprint</div><div class="lead" style="font-weight:700;font-size:30px;color:var(--k2-ink)">23.5 × 19.7 ft</div></div>
+            </div>
+          </div>
+
+          <sc-if value="{{ isPlates }}" hint-placeholder-val="{{ true }}">
+            <div>
+              <div class="k2-grid-2" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start">
+                <figure style="margin:0">
+                  <div style="display:flex;align-items:center;gap:9px;margin-bottom:10px">
+                    <span style="background:var(--k2-red);color:#fff;font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px">Tower vacancy</span>
+                    <span style="font-weight:700;font-size:14px;color:var(--k2-ink)" class="lead">113.5 ft clear</span>
+                  </div>
+                  <img src="assets/k2-tower-vacancy.png" alt="Twin view of the tower vacancy volume on the Polk City lattice" style="width:100%;border-radius:2px">
+                  <figcaption>Measured volume on the twin — 23.5 ft × 19.7 ft × 113.5 ft, heading 48.3°.</figcaption>
+                </figure>
+                <figure style="margin:0">
+                  <div style="display:flex;align-items:center;gap:9px;margin-bottom:10px">
+                    <span style="background:var(--k2-ink);color:#fff;font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px">Ground vacancy</span>
+                    <span style="font-weight:700;font-size:14px;color:var(--k2-ink)" class="lead">165.9 sq ft</span>
+                  </div>
+                  <img src="assets/k2-ground-vacancy.png" alt="Overhead twin view of the Polk City compound ground vacancy" style="width:100%;border-radius:2px">
+                  <figcaption>Polygon drawn inside the fence, clear of the existing shelter and the ice bridge.</figcaption>
+                </figure>
+              </div>
+
+              <div class="k2-grid-2" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;margin-top:48px;align-items:start">
+                <div>
+                  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px 32px">
+                    <div><div class="k2-lbl">Structure</div><div style="font-size:15px">SST — self-support lattice</div></div>
+                    <div><div class="k2-lbl">Overall height</div><div class="lead" style="font-size:15px">{{ siteAgl }} ft AGL</div></div>
+                    <div><div class="k2-lbl">Tower vacancy</div><div class="lead" style="font-size:15px">113.5 ft clear</div></div>
+                    <div><div class="k2-lbl">Availability</div><div style="font-size:15px">One vertical position, ground space</div></div>
+                    <div><div class="k2-lbl">FAA / FCC</div><div class="lead" style="font-size:15px">{{ siteFaa }} · {{ siteFcc }}</div></div>
+                    <div><div class="k2-lbl">Twin accuracy</div><div class="lead" style="font-size:15px">±1.5 cm · 2,680 images</div></div>
+                  </div>
+                  <div class="k2-lbl" style="margin:26px 0 8px">Documentation unlocked</div>
+                  <sc-for list="{{ docs }}" as="doc" hint-placeholder-count="8">
+                    <div class="k2-row" style="display:flex;align-items:baseline;gap:18px;padding:9px 0">
+                      <span style="flex:1;font-size:14px">{{ doc.name }}</span>
+                      <span class="lead" style="font-size:12.5px;color:var(--color-neutral-700);width:94px">{{ doc.date }}</span>
+                      <a href="#0" style="font-size:13px;font-weight:700">Download</a>
+                    </div>
+                  </sc-for>
+                </div>
+                <div>
+                  <div class="k2-lbl" style="margin-bottom:10px">Next step</div>
+                  <p style="font-size:15px;line-height:1.65;margin:0 0 20px;max-width:46ch">Every figure on this page is measured off the twin captured 27 Aug 2026. Send the collocation application and K2 leasing responds with the structural letter for your loading.</p>
+                  <button type="button" class="btn btn-block" onClick="{{ request }}" style="background:var(--k2-red);color:#fff;padding:14px;border-radius:0;text-transform:uppercase">Submit Collocation Application</button>
+                  <button type="button" class="btn btn-block" onClick="{{ reset }}" style="border:2px solid var(--k2-ink);color:var(--k2-ink);padding:13px;border-radius:0;text-transform:uppercase">Back To Site Locator</button>
+                  <sc-if value="{{ requested }}" hint-placeholder-val="{{ false }}">
+                    <div style="margin-top:9px;font-size:12.5px;color:var(--k2-red-d);font-weight:700">Application queued for K2 leasing — demo only, nothing was sent.</div>
+                  </sc-if>
+                </div>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isAnnotated }}" hint-placeholder-val="{{ false }}">
+            <div>
+              <div class="k2-grid-side" style="display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px;align-items:start">
+                <figure style="margin:0">
+                  <img src="assets/k2-tower-vacancy.png" alt="Twin view of the tower vacancy volume with the measurement card from the twin viewer" style="width:100%;border-radius:2px">
+                  <figcaption style="display:flex;gap:24px;flex-wrap:wrap;margin-top:10px">
+                    <span><strong style="color:var(--k2-red)">Tower vacancy</strong> · 113.5 ft clear, 23.5 × 19.7 ft, heading 48.3°</span>
+                    <span><strong style="color:var(--k2-ink)">Above and below</strong> · occupied platforms, tenants under NDA</span>
+                  </figcaption>
+                </figure>
+
+                <div>
+                  <div class="k2-lbl" style="margin-bottom:14px">Elevation · ft AGL</div>
+                  <div style="position:relative;height:440px;margin-bottom:14px">
+                    <div style="position:absolute;left:74px;top:0;bottom:0;width:10px;background:#e8eaeb"></div>
+                    <sc-for list="{{ ticks }}" as="t" hint-placeholder-count="8">
+                      <div style="position:absolute;left:0;right:0;bottom:{{ t.bottom }};height:1px;background:var(--k2-line)">
+                        <span class="lead" style="position:absolute;left:0;top:-9px;font-size:11px;color:var(--color-neutral-700)">{{ t.label }}</span>
+                      </div>
+                    </sc-for>
+                    <sc-for list="{{ bands }}" as="b" hint-placeholder-count="4">
+                      <div onClick="{{ b.pick }}" style="{{ b.css }}">
+                        <span style="position:absolute;left:34px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:12.5px;color:{{ b.ink }}">{{ b.label }}</span>
+                      </div>
+                    </sc-for>
+                  </div>
+                  <div style="min-height:74px;font-size:13.5px;color:var(--color-neutral-700);border-top:3px solid var(--k2-red);padding-top:11px">
+                    <div style="font-weight:700;font-size:15.5px;color:var(--k2-ink);margin-bottom:5px">{{ bandTitle }}</div>
+                    {{ bandCaption }}
+                  </div>
+                  <div style="margin-top:9px;font-size:11.5px;color:var(--color-neutral-700)">Tenant names on occupied bands are released under NDA.</div>
+                  <button type="button" class="btn btn-block" onClick="{{ request }}" style="margin-top:16px;background:var(--k2-red);color:#fff;padding:14px;border-radius:0;text-transform:uppercase">Submit Collocation Application</button>
+                  <button type="button" class="btn btn-block" onClick="{{ reset }}" style="border:2px solid var(--k2-ink);color:var(--k2-ink);padding:13px;border-radius:0;text-transform:uppercase">Back To Site Locator</button>
+                  <sc-if value="{{ requested }}" hint-placeholder-val="{{ false }}">
+                    <div style="margin-top:9px;font-size:12.5px;color:var(--k2-red-d);font-weight:700">Application queued for K2 leasing — demo only.</div>
+                  </sc-if>
+                </div>
+              </div>
+
+              <div style="margin-top:52px">
+                <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:22px">
+                  <sc-for list="{{ tabs }}" as="tab" hint-placeholder-count="4">
+                    <button type="button" onClick="{{ tab.go }}" style="{{ tab.css }}">{{ tab.label }}</button>
+                  </sc-for>
+                </div>
+
+                <sc-if value="{{ tabStructure }}" hint-placeholder-val="{{ true }}">
+                  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(228px,1fr));gap:22px 40px">
+                    <div><div class="k2-lbl">Structure</div><div style="font-size:15px">SST — self-support lattice, 3-leg</div></div>
+                    <div><div class="k2-lbl">Overall height</div><div class="lead" style="font-size:15px">{{ siteAgl }} ft AGL</div></div>
+                    <div><div class="k2-lbl">Availability</div><div style="font-size:15px">One vertical position, ground space</div></div>
+                    <div><div class="k2-lbl">Tower vacancy</div><div class="lead" style="font-size:15px">23.5 × 19.7 × 113.5 ft</div></div>
+                    <div><div class="k2-lbl">Vacancy orientation</div><div class="lead" style="font-size:15px">H 48.3° · P 0.3° · R 179.5°</div></div>
+                    <div><div class="k2-lbl">Ground vacancy</div><div class="lead" style="font-size:15px">165.9 sq ft</div></div>
+                    <div><div class="k2-lbl">Latitude / longitude</div><div class="lead" style="font-size:15px">{{ siteLat }} / {{ siteLon }}</div></div>
+                    <div><div class="k2-lbl">County</div><div style="font-size:15px">{{ siteCounty }} County, {{ siteState }}</div></div>
+                    <div><div class="k2-lbl">Twin accuracy</div><div class="lead" style="font-size:15px">±1.5 cm · 2,680 images</div></div>
+                  </div>
+                </sc-if>
+
+                <sc-if value="{{ tabCapacity }}" hint-placeholder-val="{{ false }}">
+                  <div>
+                    <table class="table">
+                      <thead><tr><th>Position</th><th>Status</th><th>Tenant</th><th>Measured from the twin</th></tr></thead>
+                      <tbody>
+                        <tr><td>Top platform</td><td>Occupied</td><td style="color:var(--color-neutral-700)">Under NDA</td><td>12-antenna platform, 6 RRU</td></tr>
+                        <tr style="background:#fbeced"><td>Tower vacancy</td><td style="color:var(--k2-red-d);font-weight:700">Available</td><td>—</td><td class="lead">23.5 × 19.7 × 113.5 ft clear</td></tr>
+                        <tr><td>Lower frame</td><td>Occupied</td><td style="color:var(--color-neutral-700)">Public safety, under NDA</td><td>2 whips, 1 dish 4&prime;</td></tr>
+                        <tr style="background:#eeeff0"><td>Ground vacancy</td><td style="color:var(--k2-ink);font-weight:700">Available</td><td>—</td><td class="lead">165.9 sq ft inside the fence</td></tr>
+                      </tbody>
+                    </table>
+                    <p style="max-width:74ch;margin-top:20px;font-size:14px;line-height:1.6">The vacancy volume is the largest clear box the twin fits on the lattice between the existing arrays — 23.5 ft by 19.7 ft in plan, 113.5 ft tall. Structural letter for a specific antenna and RRU loading comes back with the collocation application.</p>
+                  </div>
+                </sc-if>
+
+                <sc-if value="{{ tabDocs }}" hint-placeholder-val="{{ false }}">
+                  <div style="max-width:840px">
+                    <sc-for list="{{ docs }}" as="doc" hint-placeholder-count="8">
+                      <div class="k2-row" style="display:flex;align-items:baseline;gap:20px;padding:11px 0">
+                        <span style="flex:1;font-size:14.5px">{{ doc.name }}</span>
+                        <span class="lead" style="font-size:12.5px;color:var(--color-neutral-700);width:96px">{{ doc.date }}</span>
+                        <span class="lead" style="font-size:12.5px;color:var(--color-neutral-700);width:82px">{{ doc.size }}</span>
+                        <a href="#0" style="font-size:13px;font-weight:700">Download</a>
+                      </div>
+                    </sc-for>
+                    <div style="font-size:12.5px;color:var(--color-neutral-700);margin-top:14px">Unlocked for {{ email }} until 26 Nov 2026.</div>
+                  </div>
+                </sc-if>
+
+                <sc-if value="{{ tabGround }}" hint-placeholder-val="{{ false }}">
+                  <div class="k2-grid-2" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start">
+                    <figure style="margin:0">
+                      <img src="assets/k2-ground-vacancy.png" alt="Overhead twin view of the Polk City compound ground vacancy" style="width:100%;border-radius:2px">
+                      <figcaption>Compound twin, 27 Aug 2026 — the shaded polygon is the measured ground vacancy, 165.9 sq ft.</figcaption>
+                    </figure>
+                    <div style="display:grid;gap:20px">
+                      <div><div class="k2-lbl">Ground vacancy</div><div class="lead" style="font-size:15px">165.9 sq ft — 17.1 × 9.7 ft in plan, 25.6 ft of clear height</div></div>
+                      <div><div class="k2-lbl">Existing ground</div><div style="font-size:15px">One equipment shelter, two cabinet clusters, ice bridge to the lattice</div></div>
+                      <div><div class="k2-lbl">Surface</div><div style="font-size:15px">Crushed stone inside the fence, mown grass over the vacancy polygon</div></div>
+                      <div><div class="k2-lbl">Fence</div><div style="font-size:15px">Chain-link with three-strand barbed top, gate on the access drive</div></div>
+                      <div><div class="k2-lbl">Access</div><div style="font-size:15px">All-weather drive off the county road, no locked gate at the turn</div></div>
+                      <div><div class="k2-lbl">County</div><div style="font-size:15px">{{ siteCounty }} County, {{ siteState }}</div></div>
+                    </div>
+                  </div>
+                </sc-if>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isSpine }}" hint-placeholder-val="{{ false }}">
+            <div class="k2-grid-spine" style="display:grid;grid-template-columns:214px minmax(0,1fr) 306px;gap:40px;align-items:start">
+              <div>
+                <div class="k2-lbl" style="margin-bottom:14px">Elevation · ft AGL</div>
+                <div style="position:relative;height:560px">
+                  <div style="position:absolute;left:52px;top:0;bottom:0;width:12px;background:#e8eaeb"></div>
+                  <sc-for list="{{ ticks }}" as="t" hint-placeholder-count="8">
+                    <div style="position:absolute;left:0;right:0;bottom:{{ t.bottom }};height:1px;background:var(--k2-line)">
+                      <span class="lead" style="position:absolute;left:0;top:-9px;font-size:11px;color:var(--color-neutral-700)">{{ t.label }}</span>
+                    </div>
+                  </sc-for>
+                  <sc-for list="{{ bands }}" as="b" hint-placeholder-count="4">
+                    <div onClick="{{ b.pick }}" style="{{ b.cssWide }}">
+                      <span style="position:absolute;left:26px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:12.5px;color:{{ b.ink }}">{{ b.label }}</span>
+                    </div>
+                  </sc-for>
+                </div>
+                <div style="margin-top:12px;font-size:11.5px;color:var(--color-neutral-700);max-width:190px">Tenant names on occupied bands are released under NDA.</div>
+              </div>
+              <figure style="margin:0">
+                <div style="height:560px;overflow:hidden;border-radius:2px;background:#e2e5e7">
+                  <sc-if value="{{ bandIsTower }}" hint-placeholder-val="{{ true }}">
+                    <img src="assets/k2-tower-vacancy.png" alt="Twin view of the tower vacancy volume" style="width:100%;height:100%;object-fit:cover;object-position:35% 45%">
+                  </sc-if>
+                  <sc-if value="{{ bandIsGround }}" hint-placeholder-val="{{ false }}">
+                    <img src="assets/k2-ground-vacancy.png" alt="Overhead twin view of the compound ground vacancy" style="width:100%;height:100%;object-fit:cover;object-position:50% 50%">
+                  </sc-if>
+                </div>
+                <figcaption>{{ bandImageCaption }}</figcaption>
+              </figure>
+              <div>
+                <div style="font-weight:700;font-size:17px;color:var(--k2-ink);margin-bottom:7px">{{ bandTitle }}</div>
+                <p style="font-size:14px;line-height:1.6;color:var(--color-neutral-700)">{{ bandCaption }}</p>
+                <table class="table" style="margin-top:20px">
+                  <tbody>
+                    <tr><td style="color:var(--color-neutral-700)">Site</td><td class="lead">{{ siteId }} · {{ siteName }}</td></tr>
+                    <tr><td style="color:var(--color-neutral-700)">Structure</td><td>SST</td></tr>
+                    <tr><td style="color:var(--color-neutral-700)">Overall height</td><td class="lead">{{ siteAgl }} ft AGL</td></tr>
+                    <tr><td style="color:var(--color-neutral-700)">Tower vacancy</td><td class="lead">113.5 ft clear</td></tr>
+                    <tr><td style="color:var(--color-neutral-700)">Footprint</td><td class="lead">23.5 × 19.7 ft</td></tr>
+                    <tr><td style="color:var(--color-neutral-700)">Ground vacancy</td><td class="lead">165.9 sq ft</td></tr>
+                    <tr><td style="color:var(--color-neutral-700)">Documents</td><td>8 files unlocked</td></tr>
+                  </tbody>
+                </table>
+                <button type="button" class="btn btn-block" onClick="{{ request }}" style="margin-top:20px;background:var(--k2-red);color:#fff;padding:14px;border-radius:0;text-transform:uppercase">Submit Collocation Application</button>
+                <button type="button" class="btn btn-block" onClick="{{ reset }}" style="border:2px solid var(--k2-ink);color:var(--k2-ink);padding:13px;border-radius:0;text-transform:uppercase">Back To Site Locator</button>
+                <sc-if value="{{ requested }}" hint-placeholder-val="{{ false }}">
+                  <div style="margin-top:9px;font-size:12.5px;color:var(--k2-red-d);font-weight:700">Application queued for K2 leasing — demo only.</div>
+                </sc-if>
+              </div>
+            </div>
+          </sc-if>
+
+          <section aria-labelledby="k2-ov-h" style="margin-top:56px;padding-top:30px;border-top:3px solid var(--k2-ink)">
+            <div style="display:flex;align-items:flex-end;gap:22px 32px;flex-wrap:wrap;margin-bottom:24px">
+              <div style="flex:1;min-width:300px">
+                <div class="k2-lbl" style="margin-bottom:8px">FieldSync · Occupancy &amp; vacancy</div>
+                <h3 id="k2-ov-h" class="k2-disp" style="font-size:26px;line-height:1.2;margin:0;color:var(--k2-ink)">Every tenant and every open position on this tower</h3>
+                <p style="font-size:14.5px;line-height:1.6;color:var(--color-neutral-700);margin:8px 0 0;max-width:68ch">The same twin, opened in FieldSync's occupancy and vacancy tool: equipment by RAD center and sector, and the clear space left to lease. Open the live view to orbit the tower and take your own measurements.</p>
+              </div>
+              <a class="btn k2-live" href="https://app.fieldsync.io/twin/share/a511f34c40915cccdf27a46169ae0d9b8bba6aa0984360db1311949bf54a102a" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;background:var(--k2-ink);color:#fff;padding:14px 26px;border-radius:0;text-transform:uppercase;font-size:13px;text-decoration:none">
+                Open live in FieldSync
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M14 4h6v6"></path><path d="M20 4 10 14"></path><path d="M18 14v6H4V6h6"></path></svg>
+                <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">(opens in a new tab)</span>
+              </a>
+            </div>
+            <div class="k2-grid-3" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start">
+              <figure style="margin:0">
+                <div class="k2-shot">Screenshot 1 · occupancy/vacancy tool</div>
+                <figcaption style="margin-top:8px">Caption to follow the screenshot.</figcaption>
+              </figure>
+              <figure style="margin:0">
+                <div class="k2-shot">Screenshot 2 · occupancy/vacancy tool</div>
+                <figcaption style="margin-top:8px">Caption to follow the screenshot.</figcaption>
+              </figure>
+              <figure style="margin:0">
+                <div class="k2-shot">Screenshot 3 · occupancy/vacancy tool</div>
+                <figcaption style="margin-top:8px">Caption to follow the screenshot.</figcaption>
+              </figure>
+            </div>
+          </section>
+        </div>
+      </div>
+    </sc-if>
+
+    <div style="background:var(--k2-ink);color:#fff;padding:44px 44px">
+      <div class="k2-foot-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:34px;align-items:start">
+        <div style="background:#fff;padding:14px 18px;display:inline-block;justify-self:start">
+          <img src="assets/k2-logo.png" alt="K2 Towers" style="height:46px;width:auto;display:block">
+        </div>
+        <div style="font-size:13.5px;line-height:1.8;opacity:.9">57 E. Washington Street<br>Chagrin Falls, Ohio 44022</div>
+        <div style="font-size:13.5px;line-height:1.8;opacity:.9"><strong>Phone:</strong> 866.962.0904<br><strong>Email:</strong> info@k2towers.com</div>
+        <div style="display:grid;gap:7px;font-size:13.5px">
+          <a href="#0" style="color:#fff">Home</a>
+          <a href="#0" style="color:#fff">Site Locator</a>
+          <a href="#0" style="color:#fff">FAQs</a>
+          <a href="#0" style="color:#fff">Contact Us</a>
+        </div>
+      </div>
+      <div style="margin-top:32px;padding-top:18px;border-top:1px solid rgba(255,255,255,.22);font-size:12.5px;opacity:.85">K2 Towers, LLC 2026. All Rights Reserved.</div>
+    </div>
+
+    <sc-if value="{{ showGate }}" hint-placeholder-val="{{ false }}">
+      <div style="position:fixed;inset:0;display:flex;padding:24px;overflow-y:auto;background:rgba(18,20,22,.66);z-index:1400">
+        <div class="k2-gate" style="width:min(470px,100%);margin:auto;background:#fff;border-radius:2px;box-shadow:0 14px 40px rgba(0,0,0,.4);padding:30px 32px;border-top:5px solid var(--k2-red)">
+
+          <sc-if value="{{ stepEmail }}" hint-placeholder-val="{{ true }}">
+            <div>
+              <div class="k2-lbl" style="color:var(--k2-red)">{{ siteId }} · {{ siteName }}</div>
+              <div class="k2-disp" style="font-size:26px;color:var(--k2-ink);margin:8px 0 10px">Unlock the digital twin</div>
+              <p style="font-size:14px;line-height:1.6;color:var(--color-neutral-700);margin:0 0 18px">Your name and work email, and we'll send a password straight back. Ten seconds, no sales call.</p>
+              <div class="field" style="margin-bottom:14px"><label for="k2-name" style="font-weight:700">Full name</label><input id="k2-name" class="input" value="{{ name }}" onChange="{{ setName }}" placeholder="Dana Whitfield" style="background:#fff;border:1px solid var(--k2-line);min-height:44px;border-radius:2px"></div>
+              <div class="field" style="margin-bottom:14px"><label for="k2-email" style="font-weight:700">Work email</label><input id="k2-email" class="input" value="{{ email }}" onChange="{{ setEmail }}" placeholder="you@carrier.com" style="background:#fff;border:1px solid var(--k2-line);min-height:44px;border-radius:2px"></div>
+              <div class="field"><label for="k2-company" style="font-weight:700">Company <span style="color:var(--color-neutral-700);font-weight:400">(optional)</span></label><input id="k2-company" class="input" placeholder="Ridgeline Wireless" style="background:#fff;border:1px solid var(--k2-line);min-height:44px;border-radius:2px"></div>
+              <button type="button" class="btn btn-block" onClick="{{ sendPassword }}" style="margin-top:20px;padding:14px;font-size:13px;background:var(--k2-red);color:#fff;border-radius:0;text-transform:uppercase">Send My Password</button>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:12px">
+                <span style="font-size:11.5px;color:var(--color-neutral-700)">One password opens every K2 twin for 30 days.</span>
+                <button type="button" onClick="{{ reset }}" style="border:0;background:transparent;color:var(--k2-red);font-family:var(--font-body);font-weight:700;font-size:12.5px;cursor:pointer">Cancel</button>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ stepSent }}" hint-placeholder-val="{{ false }}">
+            <div>
+              <div style="width:36px;height:36px;border-radius:50%;background:var(--k2-red);color:#fff;font-size:18px;line-height:36px;text-align:center;margin-bottom:14px">✓</div>
+              <div class="k2-disp" style="font-size:26px;color:var(--k2-ink);margin-bottom:10px">Password on its way</div>
+              <p style="font-size:14px;line-height:1.6;color:var(--color-neutral-700);margin:0 0 18px">We sent a six-character password to <strong style="color:var(--k2-ink)">{{ email }}</strong>. It opens every K2 twin for 30 days.</p>
+              <button type="button" class="btn btn-block" onClick="{{ toPassword }}" style="padding:14px;font-size:13px;background:var(--k2-red);color:#fff;border-radius:0;text-transform:uppercase">Enter Password</button>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:12px">
+                <span style="font-size:11.5px;color:var(--color-neutral-700)">Didn't arrive? <a href="#0">Resend</a></span>
+                <button type="button" onClick="{{ reset }}" style="border:0;background:transparent;color:var(--k2-red);font-family:var(--font-body);font-weight:700;font-size:12.5px;cursor:pointer">Close</button>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ stepPassword }}" hint-placeholder-val="{{ false }}">
+            <div>
+              <div class="k2-lbl" style="color:var(--k2-red)">{{ siteId }} · {{ siteName }}</div>
+              <div class="k2-disp" style="font-size:26px;color:var(--k2-ink);margin:8px 0 10px">Enter your password</div>
+              <p style="font-size:14px;line-height:1.6;color:var(--color-neutral-700);margin:0 0 20px">Six characters from the email we just sent to {{ email }}.</p>
+              <div style="display:flex;gap:10px;justify-content:space-between">
+                <div style="flex:1;height:58px;border:2px solid var(--k2-red);display:grid;place-items:center;font-weight:700;font-size:24px;color:var(--k2-ink)">K</div>
+                <div style="flex:1;height:58px;border:1px solid var(--k2-line);display:grid;place-items:center;font-weight:700;font-size:24px;color:var(--k2-ink)">2</div>
+                <div style="flex:1;height:58px;border:1px solid var(--k2-line);display:grid;place-items:center;font-weight:700;font-size:24px;color:var(--k2-ink)">T</div>
+                <div style="flex:1;height:58px;border:1px solid var(--k2-line);display:grid;place-items:center;font-weight:700;font-size:24px;color:var(--k2-ink)">W</div>
+                <div style="flex:1;height:58px;border:1px solid var(--k2-line);display:grid;place-items:center;font-weight:700;font-size:24px;color:var(--k2-ink)">9</div>
+                <div style="flex:1;height:58px;border:1px solid var(--k2-line);display:grid;place-items:center;font-weight:700;font-size:24px;color:var(--k2-ink)">4</div>
+              </div>
+              <button type="button" class="btn btn-block" onClick="{{ unlock }}" style="margin-top:20px;padding:14px;font-size:13px;background:var(--k2-red);color:#fff;border-radius:0;text-transform:uppercase">Unlock Twin</button>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:12px">
+                <span style="font-size:11.5px;color:var(--color-neutral-700)">Mockup — the password is filled in for you.</span>
+                <button type="button" onClick="{{ reset }}" style="border:0;background:transparent;color:var(--k2-red);font-family:var(--font-body);font-weight:700;font-size:12.5px;cursor:pointer">Cancel</button>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </sc-if>
+  </div>
+
+  <div style="display:flex;gap:30px;flex-wrap:wrap;padding-top:16px;font-size:12px;color:var(--color-neutral-700)">
+    <span>K2 Towers marks and page copy are their own, shown here for an integration mockup. Site records are from K2's site list of Nov 2025. The FieldSync-data flags on about a third of the sites, and the twin measurements, are sample data for this mockup.</span>
+    <span style="margin-left:auto">Basemap: Esri, © OpenStreetMap contributors</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;viewerLayout&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;plates&quot;,&quot;annotated&quot;,&quot;spine&quot;],&quot;default&quot;:&quot;plates&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Twin viewer&quot;}}">
+class Component extends DCLogic {
+  state = { step: 'map', site: null, pop: null, tab: 'structure', band: 'tower', layout: null, q: '', searchNote: '',
+            requested: false, notified: false, name: 'Dana Whitfield', email: 'dana@ridgelinewireless.com' };
+
+  sites = [
+    { id: 'IA-1', name: 'Polk City', city: 'Polk City', state: 'IA', county: 'Polk',
+      agl: '325', elev: '1,000', amsl: '1,325', faa: '2008-ACE-335-OE', fcc: '1265420',
+      lat: 41.85139, lng: -93.72494, twin: true, dev: 'On air' },
+    { id: '1249118', name: 'Bondurant', city: 'Bondurant', state: 'IA', county: 'Polk',
+      agl: '280', elev: '892', amsl: '1,172', faa: '2011-ACE-412-OE', fcc: '1249118',
+      lat: 41.69120, lng: -93.46080, twin: false, dev: 'On air' },
+    { id: '1271044', name: 'Woodward', city: 'Woodward', state: 'IA', county: 'Dallas',
+      agl: '250', elev: '1,014', amsl: '1,264', faa: '2009-ACE-118-OE', fcc: '1271044',
+      lat: 41.86720, lng: -93.92160, twin: false, dev: 'On air' },
+    { id: '1258907', name: 'Huxley', city: 'Huxley', state: 'IA', county: 'Story',
+      agl: '300', elev: '966', amsl: '1,266', faa: '2012-ACE-704-OE', fcc: '1258907',
+      lat: 41.89300, lng: -93.60130, twin: false, dev: 'On air' },
+    { id: '1263311', name: 'Granger', city: 'Granger', state: 'IA', county: 'Dallas',
+      agl: '195', elev: '941', amsl: '1,136', faa: '2010-ACE-227-OE', fcc: '1263311',
+      lat: 41.75940, lng: -93.82580, twin: false, dev: 'On air' },
+    { id: '1284502', name: 'Maxwell', city: 'Maxwell', state: 'IA', county: 'Story',
+      agl: '340', elev: '958', amsl: '1,298', faa: '2013-ACE-091-OE', fcc: '1284502',
+      lat: 41.89050, lng: -93.39850, twin: false, dev: 'On air' },
+    { id: '1291766', name: 'Mitchellville', city: 'Mitchellville', state: 'IA', county: 'Polk',
+      agl: '260', elev: '903', amsl: '1,163', faa: '2015-ACE-556-OE', fcc: '1291766',
+      lat: 41.66720, lng: -93.35740, twin: false, dev: 'In development' },
+    { id: '1277218', name: 'Cambridge', city: 'Cambridge', state: 'IA', county: 'Story',
+      agl: '310', elev: '936', amsl: '1,246', faa: '2011-ACE-880-OE', fcc: '1277218',
+      lat: 41.89160, lng: -93.52880, twin: false, dev: 'On air' }
+  ];
+
+  clusters = [
+    { n: 4, lat: 41.59080, lng: -93.62080 },
+    { n: 3, lat: 42.02500, lng: -93.62000 },
+    { n: 2, lat: 41.98500, lng: -93.98000 },
+    { n: 2, lat: 41.62000, lng: -93.95000 },
+    { n: 3, lat: 42.05000, lng: -93.30000 }
+  ];
+
+  docs = [
+    { name: 'Tower mapping report', date: '27 Aug 2026', size: 'PDF 24 MB' },
+    { name: 'Vacancy measurement sheet', date: '27 Aug 2026', size: 'PDF 0.6 MB' },
+    { name: 'Compound orthomosaic', date: '27 Aug 2026', size: 'TIFF 310 MB' },
+    { name: 'Point cloud (E57)', date: '27 Aug 2026', size: '2.2 GB' },
+    { name: 'Construction drawings (A&E)', date: '—', size: 'PDF 3.8 MB' },
+    { name: '1A / 2C survey', date: '—', size: 'PDF 1.2 MB' },
+    { name: 'Structural analysis', date: '11 Jul 2026', size: 'PDF 2.3 MB' },
+    { name: 'Photo set', date: '27 Aug 2026', size: 'ZIP 680 MB' }
+  ];
+
+  bandData = [
+    { key: 'top', from: 305, to: 318, label: 'Top platform — occupied', title: 'Top platform — occupied',
+      caption: 'Twelve-antenna platform with six remote radio units at the head of the lattice. Tenant name released under NDA.',
+      img: 'tower', imgCap: 'Twin of the lattice — the occupied platform sits above the vacancy volume.' },
+    { key: 'tower', from: 150, to: 263.5, label: 'Tower vacancy — 113.5 ft', title: 'Tower vacancy — 113.5 ft clear',
+      caption: 'The largest clear box the twin fits between the existing arrays: 23.5 ft by 19.7 ft in plan, 113.5 ft tall, heading 48.3°. Measured off the capture of 27 Aug 2026, not the drawings.',
+      img: 'tower', imgCap: 'Tower vacancy volume as measured in the twin — 23.5 × 19.7 × 113.5 ft.' },
+    { key: 'bot', from: 138, to: 148, label: 'Lower frame — occupied', title: 'Lower frame — occupied',
+      caption: 'Two whips and one four-foot dish on the lower frame. Public-safety tenancy, name released under NDA.',
+      img: 'tower', imgCap: 'Twin of the lattice — the lower frame closes the bottom of the vacancy.' },
+    { key: 'ground', from: 0, to: 12, label: 'Ground vacancy — 165.9 sq ft', title: 'Ground vacancy — 165.9 sq ft',
+      caption: 'Polygon measured inside the fence, clear of the shelter, the cabinet clusters and the ice bridge. Takes one cabinet pad and a generator.',
+      img: 'ground', imgCap: 'Compound twin — ground vacancy measured at 165.9 sq ft.' }
+  ];
+
+  popRef = React.createRef();
+
+  componentDidUpdate() {
+    const el = this.popRef.current;
+    if (!el) return;
+    const h = el.offsetHeight;
+    if (h && Math.abs((this.state.popH || 0) - h) > 4) this.setState({ popH: h });
+  }
+
+  componentDidMount() {
+    this.sites.forEach(s => {
+      if (s.twin) return;
+      s.twinNote = s.dev === 'On air'
+        ? 'Drone survey scheduled · Nov 2026'
+        : 'Twin is captured once the site is built';
+    });
+    window.K2_SITES = [this.sites[0]];
+    window.__k2Hooks = {
+      pick: (site, x, y, w, h) => this.setState({ step: 'pin', site: site, pop: { x: x, y: y, w: w, h: h }, notified: false }),
+      close: () => this.setState(s => (s.step === 'pin' ? { step: 'map', pop: null } : {}))
+    };
+  }
+
+  hero() { return this.sites[0]; }
+
+  doSearch() {
+    const q = (this.state.q || '').trim().toLowerCase();
+    const all = window.K2_ALL_SITES || [];
+    if (!q) return;
+    const inState = all.filter(x => x.state.toLowerCase() === q);
+    const hit = all.filter(x => x.id.toLowerCase() === q || x.fcc === q)[0]
+      || all.filter(x => x.name.toLowerCase().indexOf(q) === 0)[0]
+      || all.filter(x => (x.name + ' ' + x.city + ' ' + x.county).toLowerCase().indexOf(q) >= 0)[0];
+    const fly = window.__k2Fly || (() => {});
+    if (inState.length) {
+      fly(inState);
+      const n = inState.filter(x => x.data).length;
+      this.setState({ searchNote: inState.length + ' K2 sites in ' + inState[0].state + ' · ' + n + ' with FieldSync data' });
+    } else if (hit) {
+      fly(hit);
+      this.setState({ searchNote: 'Showing ' + hit.name + ', ' + hit.city + ', ' + hit.state + ' · site ' + hit.id + (hit.data ? ' · FieldSync data on file' : '') });
+    } else {
+      this.setState({ searchNote: 'No K2 site matches “' + this.state.q.trim() + '”.' });
+    }
+  }
+  current() { return this.state.site || this.hero(); }
+  go(step) { return () => this.setState({ step: step }); }
+
+  chip(label, active, go) {
+    const on = active
+      ? 'background:var(--k2-ink);color:#fff;border-color:var(--k2-ink);'
+      : 'background:#fff;color:#5e6163;border-color:var(--k2-line);';
+    return { label: label, go: go, css: 'cursor:pointer;font-family:var(--font-body);font-weight:700;font-size:12px;' +
+      'letter-spacing:.05em;padding:7px 12px;border:1px solid;border-radius:0;' + on };
+  }
+
+  ftPct(ft) { return (ft / 350 * 100).toFixed(2) + '%'; }
+
+  renderVals() {
+    const s = this.state;
+    const site = this.current();
+    const layout = s.layout || this.props.viewerLayout || 'plates';
+    const pop = s.pop || { x: 0, y: 0, w: 1000, h: 560 };
+    /* Clamp the popup inside the map box using its measured height. */
+    const popW = 344;
+    const maxH = Math.max(240, pop.h - 20);
+    const popH = Math.min(s.popH || 430, maxH);
+    const px = Math.min(Math.max(pop.x - popW / 2, 10), Math.max(pop.w - popW - 10, 10));
+    const py = Math.min(Math.max(pop.y - popH - 18, 10), Math.max(pop.h - popH - 10, 10));
+    const band = this.bandData.filter(b => b.key === s.band)[0] || this.bandData[1];
+
+    const stepChips = [
+      this.chip('1 Map', s.step === 'map', this.go('map')),
+      this.chip('2 Pin', s.step === 'pin', () => this.setState({ step: 'pin', site: this.hero(), pop: { x: 520, y: 470, w: 1000, h: 560 } })),
+      this.chip('3 Email', s.step === 'gate', this.go('gate')),
+      this.chip('4 Password', s.step === 'sent' || s.step === 'pass', this.go('pass')),
+      this.chip('5 Twin', s.step === 'twin', this.go('twin'))
+    ];
+
+    const layoutChips = [
+      this.chip('Two plates', layout === 'plates', () => this.setState({ layout: 'plates' })),
+      this.chip('Annotated', layout === 'annotated', () => this.setState({ layout: 'annotated' })),
+      this.chip('Elevation spine', layout === 'spine', () => this.setState({ layout: 'spine' }))
+    ];
+
+    const tabs = [
+      this.chip('Structure', s.tab === 'structure', () => this.setState({ tab: 'structure' })),
+      this.chip('Positions', s.tab === 'capacity', () => this.setState({ tab: 'capacity' })),
+      this.chip('Documentation', s.tab === 'docs', () => this.setState({ tab: 'docs' })),
+      this.chip('Ground & access', s.tab === 'ground', () => this.setState({ tab: 'ground' }))
+    ];
+
+    const bands = this.bandData.map(b => {
+      const active = b.key === s.band;
+      const fill = b.key === 'tower'
+        ? (active ? 'var(--k2-red)' : '#e8a2a4')
+        : b.key === 'ground'
+          ? (active ? 'var(--k2-ink)' : '#8c9093')
+          : (active ? 'var(--k2-gray)' : '#d3d6d8');
+      const base = 'position:absolute;cursor:pointer;bottom:' + this.ftPct(b.from) +
+        ';height:calc(' + this.ftPct(b.to - b.from) + ' + 4px);background:' + fill + ';';
+      return {
+        pick: () => this.setState({ band: b.key }),
+        label: b.label,
+        ink: active ? 'var(--k2-ink)' : 'var(--color-neutral-700)',
+        css: base + 'left:70px;width:18px;',
+        cssWide: base + 'left:48px;width:20px;'
+      };
+    });
+
+    const ticks = [0, 50, 100, 150, 200, 250, 300, 350].map(ft => ({ bottom: this.ftPct(ft), label: ft + "′" }));
+
+    return {
+      isListing: s.step === 'map' || s.step === 'pin' || s.step === 'gate' || s.step === 'sent' || s.step === 'pass',
+      isTwin: s.step === 'twin',
+      showPop: s.step === 'pin' || s.step === 'gate' || s.step === 'sent' || s.step === 'pass',
+      showGate: s.step === 'gate' || s.step === 'sent' || s.step === 'pass',
+      stepEmail: s.step === 'gate',
+      stepSent: s.step === 'sent',
+      stepPassword: s.step === 'pass',
+      isPlates: layout === 'plates',
+      isAnnotated: layout === 'annotated',
+      isSpine: layout === 'spine',
+      tabStructure: s.tab === 'structure',
+      tabCapacity: s.tab === 'capacity',
+      tabDocs: s.tab === 'docs',
+      tabGround: s.tab === 'ground',
+      popStyle: 'left:' + px + 'px;top:' + py + 'px;max-height:' + maxH + 'px;overflow:auto',
+      popRef: this.popRef,
+      siteName: site.name, siteId: site.id, siteCity: site.city, siteState: site.state,
+      siteCounty: site.county, siteAgl: site.agl, siteElev: site.elev, siteAmsl: site.amsl,
+      siteFaa: site.faa, siteFcc: site.fcc,
+      siteLat: site.lat.toFixed(5), siteLon: site.lng.toFixed(5),
+      siteHasTwin: site.twin === true,
+      siteHasData: site.twin !== true && site.data === true,
+      siteNoTwin: site.twin !== true && site.data !== true,
+      q: s.q, searchNote: s.searchNote,
+      setQ: e => this.setState({ q: e.target.value }),
+      search: () => this.doSearch(),
+      searchKey: e => { if (e.key === 'Enter') { e.preventDefault(); this.doSearch(); } },
+      siteTwinNote: s.notified
+        ? "We'll email " + s.email + ' the day this twin publishes.'
+        : (site.twinNote || 'No twin captured yet · drone survey on request'),
+      name: s.name, email: s.email, requested: s.requested,
+      bandTitle: band.title, bandCaption: band.caption,
+      bandImageCaption: band.imgCap,
+      bandIsTower: band.img === 'tower',
+      bandIsGround: band.img === 'ground',
+      stepChips: stepChips, layoutChips: layoutChips, tabs: tabs, bands: bands, ticks: ticks, docs: this.docs,
+      notify: () => this.setState({ notified: true }),
+      setName: e => this.setState({ name: e.target.value }),
+      setEmail: e => this.setState({ email: e.target.value }),
+      openGate: () => this.setState({ step: 'gate' }),
+      closePop: () => this.setState({ step: 'map', pop: null }),
+      sendPassword: () => this.setState({ step: 'sent' }),
+      toPassword: () => this.setState({ step: 'pass' }),
+      unlock: () => this.setState({ step: 'twin', site: this.hero() }),
+      request: () => this.setState({ requested: true }),
+      reset: () => this.setState({ step: 'map', pop: null, requested: false })
+    };
+  }
+}
+</script>
+</body>
+</html>
