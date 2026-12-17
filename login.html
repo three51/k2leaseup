@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in | K2 Towers × Murphy Tower Service · FieldSync</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/towerfit-icon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --red:#cd1316; --red-d:#9e0f12; --ink:#16181a; --line:#dcdedf; --muted:#5e6163; }
+  * { box-sizing:border-box; }
+  html, body { height:100%; }
+  body { margin:0; font:16px/1.5 "Open Sans", system-ui, sans-serif; color:var(--ink); background:#0b0d10; }
+  .bg { position:fixed; inset:0; background:#0b0d10 url("assets/login-bg.jpg") center 35% / cover no-repeat; }
+  .bg::after { content:""; position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(8,10,14,.35) 0%, rgba(8,10,14,.55) 55%, rgba(8,10,14,.85) 100%); }
+  main { position:relative; min-height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:32px 16px 72px; }
+  .card { width:min(480px, 100%); background:#fff; border-top:5px solid var(--red); box-shadow:0 24px 60px rgba(0,0,0,.45); }
+  .logos { display:flex; align-items:center; justify-content:center; gap:14px; flex-wrap:nowrap; padding:26px 22px 22px; border-bottom:1px solid var(--line); }
+  .logos img { display:block; width:auto; }
+  .k2 { height:42px; } .mts { height:18px; } .fs { height:26px; }
+  .x { color:#9a9d9f; font-size:20px; line-height:1; }
+  .sep { width:1px; height:26px; background:var(--line); }
+  form { padding:24px 26px 26px; }
+  h1 { font-size:24px; line-height:1.2; margin:0 0 4px; font-weight:800; }
+  .sub { margin:0 0 20px; color:var(--muted); font-size:14.5px; }
+  label { display:block; font-weight:700; font-size:14px; margin-bottom:6px; }
+  input[type=password] { width:100%; min-height:50px; padding:12px 14px; font:inherit; font-size:16px; border:1px solid #b9bcc0; border-radius:2px; background:#fff; color:var(--ink); }
+  input[type=password]:focus { outline:3px solid rgba(205,19,22,.35); border-color:var(--red); }
+  button { width:100%; margin-top:16px; min-height:52px; border:0; border-radius:0; background:var(--red); color:#fff; font:inherit; font-weight:800; font-size:15px; letter-spacing:.08em; text-transform:uppercase; cursor:pointer; }
+  button:hover { background:var(--red-d); }
+  button:focus-visible { outline:3px solid var(--ink); outline-offset:2px; }
+  .err { display:none; margin:12px 0 0; padding:10px 12px; background:#fbeced; color:var(--red-d); font-size:14px; font-weight:600; border-left:4px solid var(--red); }
+  .err.on { display:block; }
+  .note { margin:16px 0 0; font-size:12.5px; color:var(--muted); }
+  .foot { position:absolute; left:0; right:0; bottom:18px; text-align:center; color:rgba(255,255,255,.8); font-size:12.5px; padding:0 16px; }
+  .foot strong { color:#fff; }
+  @media (max-width:440px) { .k2 { height:32px; } .mts { height:13px; } .fs { height:19px; } .logos { gap:8px; padding:20px 12px 18px; } .x { font-size:16px; } .sep { height:20px; } form { padding:20px 18px 22px; } }
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<main>
+  <div class="card">
+    <div class="logos">
+      <img class="k2" src="assets/k2-logo.png" alt="K2 Towers">
+      <span class="x" aria-hidden="true">×</span>
+      <img class="mts" src="assets/mts-logo.svg" alt="Murphy Tower Service">
+      <span class="sep" aria-hidden="true"></span>
+      <img class="fs" src="assets/logos/fieldsync-color.png" alt="FieldSync">
+    </div>
+    <form id="f" method="post" action="/__login">
+      <h1>Private partner preview</h1>
+      <p class="sub">2026 recap and the 2027 plan, prepared for K2 Towers.</p>
+      <label for="pw">Password</label>
+      <input id="pw" name="password" type="password" autocomplete="current-password" required autofocus>
+      <input id="next" name="next" type="hidden" value="/">
+      <p id="err" class="err" role="alert">That password didn't work. Try again.</p>
+      <button type="submit">Enter site</button>
+      <p class="note">Need access? Ask your Murphy Tower Service or FieldSync contact.</p>
+    </form>
+  </div>
+  <p class="foot"><strong>K2 Towers × Murphy Tower Service · FieldSync</strong> · Confidential</p>
+</main>
+<script>
+{
+  const q = new URLSearchParams(location.search);
+  const next = q.get('next') || '/';
+  if (next.startsWith('/') && !next.startsWith('//')) document.getElementById('next').value = next;
+  if (q.get('e') === '1') document.getElementById('err').classList.add('on');
+  if (window.LOGIN_PREVIEW) {
+    document.getElementById('f').addEventListener('submit', e => {
+      e.preventDefault();
+      const err = document.getElementById('err');
+      err.textContent = 'Preview only: on k2leaseup.com this checks the password and opens the site.';
+      err.classList.add('on');
+    });
+  }
+}
+</script>
+</body>
+</html>
